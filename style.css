@@ -1,0 +1,132 @@
+/* ==========================================
+   VARIABLES Y RESET
+   ========================================== */
+:root {
+    --bg-app: #F2F2F7;
+    --white: #FFFFFF;
+    --black: #000000;
+    --nyc-yellow: #FFCC00;
+    --text-main: #1C1C1E;
+    --text-muted: #8E8E93;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+body { background-color: #e0e0e0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.bg-yellow-theme { background-color: var(--nyc-yellow); } /* Para la guía */
+
+#app-core {
+    width: 100%;
+    max-width: 414px;
+    height: 100vh;
+    max-height: 896px;
+    background-color: var(--bg-app);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+@media (min-width: 415px) { #app-core { height: 90vh; border-radius: 40px; border: 8px solid var(--black); } }
+
+.bg-white-theme { background-color: var(--white) !important; }
+
+/* ==========================================
+   CABECERA Y BUSCADOR (index.html)
+   ========================================== */
+header { background-color: var(--white); padding: 40px 20px 20px; border-bottom: 1px solid #E5E5EA; z-index: 10; }
+h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 16px; color: var(--text-main); }
+h1 span { color: var(--nyc-yellow); text-shadow: 1px 1px 0px #000; }
+
+.search-container { display: flex; flex-direction: column; gap: 10px; }
+.input-row { display: flex; gap: 8px; }
+
+input {
+    width: 100%; background-color: #7676801F; border: none; padding: 14px 16px;
+    border-radius: var(--radius-md); font-size: 15px; font-weight: 600;
+    color: var(--text-main); outline: none; transition: 0.2s;
+}
+input:focus { background-color: #7676802F; }
+input::placeholder { color: var(--text-muted); font-weight: 400; }
+
+#btn-gps { background-color: #7676801F; border: none; border-radius: var(--radius-md); padding: 0 16px; font-size: 20px; cursor: pointer; transition: 0.2s; }
+#btn-gps:active { transform: scale(0.9); background-color: #E5E5EA; }
+
+#btn-buscar {
+    background-color: var(--black); color: var(--nyc-yellow); font-weight: 900;
+    font-size: 15px; padding: 16px; border: none; border-radius: var(--radius-md);
+    text-transform: uppercase; cursor: pointer; transition: 0.2s;
+}
+#btn-buscar:active { transform: scale(0.98); opacity: 0.8; }
+
+.quick-tags { display: flex; gap: 8px; margin-top: 12px; }
+.tag {
+    background: var(--white); border: 1px solid #E5E5EA; padding: 8px 12px;
+    border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--text-main);
+    cursor: pointer; box-shadow: var(--shadow-sm); display: inline-block; text-align: center;
+}
+.tag:active { background: #f0f0f0; }
+.tag-dark { background: var(--black); color: var(--nyc-yellow); border: none; }
+
+/* ==========================================
+   TABLERO DE RUTA (index.html)
+   ========================================== */
+main { flex: 1; overflow-y: auto; padding: 20px; padding-bottom: 40px; }
+.status-msg { text-align: center; color: var(--text-muted); font-weight: 600; font-size: 14px; padding: 40px 20px; }
+.offline-badge { background: #FF3B30; color: white; text-align: center; padding: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 8px; margin-bottom: 16px; }
+
+.summary-card {
+    background: var(--nyc-yellow); border-radius: var(--radius-lg); padding: 16px 20px;
+    display: flex; justify-content: space-between; font-weight: 900; font-size: 14px;
+    color: var(--black); margin-bottom: 24px; box-shadow: var(--shadow-md);
+}
+
+.step { display: flex; gap: 16px; position: relative; padding-bottom: 20px; }
+.step:last-child { padding-bottom: 0; }
+.step-visuals { display: flex; flex-direction: column; align-items: center; width: 32px; }
+.step-icon {
+    width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center;
+    align-items: center; font-weight: 900; font-size: 14px; color: var(--white);
+    z-index: 2; box-shadow: 0 0 0 3px var(--bg-app);
+}
+.step-line { width: 3px; background-color: #D1D1D6; flex-grow: 1; margin-top: 4px; border-radius: 2px; }
+
+.step-content {
+    background: var(--white); border-radius: var(--radius-md); padding: 16px; flex: 1;
+    box-shadow: var(--shadow-sm); margin-top: -2px;
+}
+.step-title { font-weight: 800; font-size: 14px; text-transform: uppercase; margin-bottom: 4px; }
+.step-desc { font-size: 13px; color: #48484A; line-height: 1.5; }
+.step-meta { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-top: 6px; display: block; }
+
+.btn-maps {
+    display: block; width: 100%; text-align: center; background: #34C759; color: var(--white);
+    padding: 16px; border-radius: var(--radius-md); font-weight: 800; text-transform: uppercase;
+    font-size: 14px; text-decoration: none; margin-top: 20px; box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================
+   ESTILOS DE LA GUÍA (guia.html)
+   ========================================== */
+.header-guia { background: var(--black); padding-top: 50px; }
+.header-guia h1 { color: var(--white); }
+.subtitle { color: #888; font-size: 13px; font-weight: 600; margin-top: -10px; }
+.content-guia { padding-top: 20px; }
+
+.guia-card {
+    background: var(--white); border: 1px solid #E5E5EA; border-radius: var(--radius-md);
+    padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+}
+.guia-card h3 { font-size: 14px; font-weight: 900; margin-bottom: 8px; text-transform: uppercase; color: var(--text-main); }
+.guia-card p { font-size: 13px; color: #48484A; line-height: 1.5; }
+
+/* Colores de las tarjetas de la guía */
+.border-yellow { border-left: 6px solid var(--nyc-yellow); }
+.border-red { border-left: 6px solid #FF3B30; }
+.border-green { border-left: 6px solid #34C759; }
+.border-blue { border-left: 6px solid #007AFF; }
+.border-black { border-left: 6px solid var(--black); }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NYC Guía para Priss</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-core">
+        <header>
+            <h1><span>NYC</span> SURVIVAL GUIDE</h1>
+            
+            <div class="search-container">
+                <div class="input-row">
+                    <input type="text" id="origen" placeholder="¿Dónde estás? (Ej: JFK)">
+                    <button id="btn-gps" title="Mi ubicación">📍</button>
+                </div>
+                <input type="text" id="destino" placeholder="¿A dónde vas? (Ej: Times Square)">
+                <button id="btn-buscar">GENERAR RUTA INTELIGENTE</button>
+            </div>
+
+            <div class="quick-tags">
+                <button class="tag" id="btn-hotel">🏠 Al Hotel</button>
+                <button class="tag" id="btn-jfk">✈️ A JFK</button>
+                <a href="guia.html" target="_blank" class="tag tag-dark" style="text-decoration: none;">📖 Leer Manual</a>
+            </div>
+        </header>
+
+        <main id="tablero-ruta">
+            <div class="status-msg" id="mensaje-estado">
+                ¡Hola Priss! 👋<br><br>Escribe tu destino y te guiaré paso a paso por la ciudad.
+            </div>
+        </main>
+    </div>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY_AQUI&libraries=places&callback=iniciarApp" async defer></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
